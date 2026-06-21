@@ -1,0 +1,767 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(
+        135deg,
+        #fdf2f8,
+        #ede9fe,
+        #dbeafe
+    );
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    width:280px;
+    background:white;
+    padding:25px;
+    box-shadow:0 0 20px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    height:100vh;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+    color:#9333ea;
+}
+
+.subtitle{
+    font-size:13px;
+    color:#777;
+    margin-bottom:30px;
+}
+
+.nav-menu{
+    list-style:none;
+}
+
+.nav-menu li{
+    padding:14px;
+    margin-bottom:10px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:500;
+}
+
+.nav-menu li:hover{
+    background:#f3e8ff;
+    transform:translateX(5px);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content{
+    flex:1;
+    padding:35px;
+}
+
+.content-section{
+    display:none;
+}
+
+.content-section.active{
+    display:block;
+}
+
+.page-header h1{
+    color:#6d28d9;
+    margin-bottom:10px;
+}
+
+.page-header p{
+    color:#666;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+    margin-top:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:
+    0 10px 20px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#666;
+}
+
+.big-number{
+    font-size:40px;
+    font-weight:700;
+    margin-top:15px;
+    color:#7c3aed;
+}
+
+/* =========================
+   PET SECTION
+========================= */
+
+.pet-card{
+    margin-top:25px;
+    text-align:center;
+}
+
+#petSticker{
+    font-size:90px;
+    margin:25px 0;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button{
+    background:
+    linear-gradient(
+        135deg,
+        #9333ea,
+        #ec4899
+    );
+
+    border:none;
+    color:white;
+    padding:12px 22px;
+    border-radius:15px;
+    cursor:pointer;
+    margin-top:15px;
+    font-size:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+   MOOD TRACKER
+========================= */
+
+.mood-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+
+    gap:15px;
+    margin-top:25px;
+}
+
+.mood-grid button{
+    height:65px;
+    font-size:18px;
+}
+
+/* =========================
+   RESULT BOXES
+========================= */
+
+.result-box{
+    background:white;
+    padding:18px;
+    border-radius:15px;
+    margin-top:20px;
+    box-shadow:
+    0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input[type="range"]{
+    width:100%;
+    margin-top:15px;
+}
+
+textarea{
+    width:100%;
+    padding:18px;
+    border-radius:15px;
+    border:1px solid #ddd;
+    margin-top:20px;
+    resize:none;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+    border-radius:12px;
+    border:1px solid #ccc;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+/* =========================
+   HYDRATION
+========================= */
+
+.water-counter{
+    font-size:35px;
+    font-weight:700;
+    color:#2563eb;
+    margin-top:20px;
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.progress-container{
+    width:100%;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.progress-bar{
+    width:0%;
+    height:35px;
+
+    background:
+    linear-gradient(
+      90deg,
+      #9333ea,
+      #ec4899
+    );
+
+    color:white;
+    text-align:center;
+    line-height:35px;
+    font-weight:600;
+
+    transition:1s;
+}
+
+/* =========================
+   POPUP
+========================= */
+
+#popup{
+
+    position:fixed;
+
+    top:20px;
+    right:20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #9333ea,
+        #ec4899
+    );
+
+    color:white;
+
+    padding:18px 28px;
+
+    border-radius:15px;
+
+    display:none;
+
+    z-index:9999;
+
+    box-shadow:
+    0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card{
+    animation:fadeIn 0.8s ease;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .main-content{
+        padding:20px;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+}
+/* ===================================
+   EMOTIONAL GARDEN
+=================================== */
+
+#gardenView{
+
+    font-size:120px;
+
+    text-align:center;
+
+    margin:40px 0;
+
+    animation:floatGarden 3s ease-in-out infinite;
+}
+
+@keyframes floatGarden{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* ===================================
+   DAILY GOALS
+=================================== */
+
+.goal-card{
+
+    background:white;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    margin-top:15px;
+
+    box-shadow:
+    0 6px 15px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+}
+
+.goal-card:hover{
+
+    transform:translateX(8px);
+
+    background:#faf5ff;
+}
+
+.goal-card label{
+
+    cursor:pointer;
+
+    font-size:16px;
+}
+
+/* ===================================
+   ANALYTICS
+=================================== */
+
+.analytics-status{
+
+    margin-top:25px;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#7c3aed;
+
+    text-align:center;
+}
+
+.analytics-card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    margin-top:20px;
+
+    box-shadow:
+    0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* ===================================
+   ACHIEVEMENTS
+=================================== */
+
+#badge1,
+#badge2,
+#badge3,
+#badge4,
+#badge5,
+#badge6{
+
+    margin-top:15px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:#9333ea;
+}
+
+.achievement-glow{
+
+    animation:glow 2s infinite;
+}
+
+@keyframes glow{
+
+    0%{
+        box-shadow:0 0 0px #c084fc;
+    }
+
+    50%{
+        box-shadow:0 0 25px #c084fc;
+    }
+
+    100%{
+        box-shadow:0 0 0px #c084fc;
+    }
+}
+
+/* ===================================
+   AI COMPANION
+=================================== */
+
+#aiMessage{
+
+    background:
+    linear-gradient(
+        135deg,
+        #fdf4ff,
+        #ede9fe
+    );
+
+    min-height:120px;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    border-left:8px solid #9333ea;
+}
+
+/* ===================================
+   FAMILY SUPPORT
+=================================== */
+
+#supportWall{
+
+    background:
+    linear-gradient(
+        135deg,
+        #fff7ed,
+        #ffedd5
+    );
+
+    min-height:100px;
+
+    font-size:18px;
+
+    line-height:1.7;
+
+    border-left:8px solid #f97316;
+}
+
+/* ===================================
+   EMOTION FORECAST
+=================================== */
+
+#forecastResult{
+
+    font-size:30px;
+
+    text-align:center;
+
+    color:#7c3aed;
+
+    margin-top:25px;
+
+    font-weight:700;
+}
+
+/* ===================================
+   GLASSMORPHISM CARDS
+=================================== */
+
+.glass-card{
+
+    background:
+    rgba(255,255,255,0.4);
+
+    backdrop-filter:blur(15px);
+
+    border:
+    1px solid rgba(255,255,255,0.3);
+
+    border-radius:25px;
+
+    padding:25px;
+}
+
+/* ===================================
+   FLOATING STICKERS
+=================================== */
+
+.sticker{
+
+    position:fixed;
+
+    font-size:45px;
+
+    opacity:0.6;
+
+    z-index:-1;
+}
+
+.sticker1{
+
+    top:80px;
+
+    right:80px;
+
+    animation:float1 5s infinite;
+}
+
+.sticker2{
+
+    bottom:100px;
+
+    left:120px;
+
+    animation:float2 6s infinite;
+}
+
+.sticker3{
+
+    top:300px;
+
+    right:250px;
+
+    animation:float3 7s infinite;
+}
+
+@keyframes float1{
+
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+@keyframes float2{
+
+    50%{
+        transform:translateY(20px);
+    }
+}
+
+@keyframes float3{
+
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* ===================================
+   CUTE SHADOWS
+=================================== */
+
+.card:hover{
+
+    box-shadow:
+    0 20px 35px rgba(147,51,234,0.15);
+}
+
+/* ===================================
+   WELLNESS SCORE RING
+=================================== */
+
+.score-ring{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    background:
+    conic-gradient(
+        #9333ea 0deg,
+        #ec4899 250deg,
+        #e5e7eb 250deg
+    );
+}
+
+/* ===================================
+   CUSTOM SCROLLBAR
+=================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f3f4f6;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#c084fc;
+
+    border-radius:10px;
+}
+
+/* ===================================
+   SECTION ENTRY ANIMATION
+=================================== */
+
+.content-section{
+
+    animation:slideUp 0.5s ease;
+}
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(20px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+    }
+}
+
+/* ===================================
+   MOTIVATION QUOTES BOX
+=================================== */
+
+.quote-box{
+
+    background:
+    linear-gradient(
+        135deg,
+        #fce7f3,
+        #fdf4ff
+    );
+
+    padding:25px;
+
+    border-radius:20px;
+
+    margin-top:20px;
+
+    text-align:center;
+
+    font-style:italic;
+
+    font-size:18px;
+}
+
+/* ===================================
+   SPECIAL HOVER EFFECTS
+=================================== */
+
+button:hover{
+
+    box-shadow:
+    0 10px 20px rgba(147,51,234,0.3);
+}
+
+/* ===================================
+   END OF STYLE PART 2
+=================================== */
