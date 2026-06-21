@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>BloomNest Pro</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- Achievement Popup -->
+
+<div id="popup">
+
+🏆 Achievement Unlocked!
+
+</div>
+
+<!-- Main Container -->
+
+<div class="container">
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+🌸 BloomNest 
+
+</div>
+
+<div class="subtitle">
+
+Postpartum Recovery Ecosystem
+
+</div>
+
+<ul class="nav-menu">
+
+<li onclick="showSection('dashboard')">
+
+🏠 Dashboard
+
+</li>
+
+<li onclick="showSection('moodTracker')">
+
+😊 Mood Tracker
+
+</li>
+
+<li onclick="showSection('wellnessCheck')">
+
+💖 Wellness Check
+
+</li>
+
+<li onclick="showSection('journal')">
+
+📝 Recovery Journal
+
+</li>
+
+<li onclick="showSection('sleepTracker')">
+
+🌙 Sleep Intelligence
+
+</li>
+
+<li onclick="showSection('hydrationTracker')">
+
+💧 Hydration Tracker
+
+</li>
+
+<li onclick="showSection('garden')">
+
+🌼 Emotional Garden
+
+</li>
+
+<li onclick="showSection('goals')">
+
+🎯 Daily Goals
+
+</li>
+
+<li onclick="showSection('analytics')">
+
+📊 Analytics
+
+</li>
+
+<li onclick="showSection('achievement')">
+
+🏆 Achievements
+
+</li>
+
+<li onclick="showSection('risk')">
+
+🚨 Risk Assessment
+
+</li>
+
+<li onclick="showSection('companion')">
+
+🐣 AI Companion
+
+</li>
+
+<li onclick="showSection('support')">
+
+❤️ Family Support
+
+</li>
+
+<li onclick="showSection('forecast')">
+
+☁ Emotion Forecast
+
+</li>
+
+</ul>
+
+</aside>
+
+<!-- Main Content -->
+
+<main class="main-content">
+
+<!-- Dashboard -->
+
+<section
+id="dashboard"
+class="content-section active">
+
+<div class="page-header">
+
+<h1>
+
+Welcome Back 🌷
+
+</h1>
+
+<p>
+
+Your recovery journey is blooming beautifully.
+
+</p>
+
+</div>
+
+<div class="dashboard-grid">
+
+<div class="card">
+
+<h3>
+
+Recovery Score
+
+</h3>
+
+<div class="big-number"
+id="recoveryScore">
+
+82%
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Today's Mood
+
+</h3>
+
+<div class="big-number"
+id="dashboardMood">
+
+🌸
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Sleep Score
+
+</h3>
+
+<div class="big-number"
+id="dashboardSleep">
+
+75%
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Hydration
+
+</h3>
+
+<div class="big-number"
+id="dashboardWater">
+
+0/8
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Recovery Pet -->
+
+<div class="card pet-card">
+
+<h2>
+
+🐣 Recovery Pet
+
+</h2>
+
+<div id="petSticker">
+
+🐣
+
+</div>
+
+<button onclick="upgradePet()">
+
+Feed Pet
+
+</button>
+
+</div>
+
+<!-- Wellness Progress -->
+
+<div class="card">
+
+<h2>
+
+Recovery Progress
+
+</h2>
+
+<div class="progress-container">
+
+<div
+class="progress-bar"
+id="progressBar">
+
+78%
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Mood Tracker -->
+
+<section
+id="moodTracker"
+class="content-section">
+
+<h1>
+
+😊 Mood Tracker
+
+</h1>
+
+<p>
+
+How are you feeling today?
+
+</p>
+
+<div class="mood-grid">
+
+<button onclick="setMood('Happy')">
+
+🌈 Happy
+
+</button>
+
+<button onclick="setMood('Peaceful')">
+
+🌸 Peaceful
+
+</button>
+
+<button onclick="setMood('Sad')">
+
+😔 Sad
+
+</button>
+
+<button onclick="setMood('Anxious')">
+
+😰 Anxious
+
+</button>
+
+<button onclick="setMood('Excited')">
+
+🥳 Excited
+
+</button>
+
+<button onclick="setMood('Tired')">
+
+😴 Tired
+
+</button>
+
+</div>
+
+<div class="result-box">
+
+Current Mood:
+
+<span id="currentMood">
+
+Peaceful 🌸
+
+</span>
+
+</div>
+
+<label>
+
+Mood Intensity
+
+</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+id="moodIntensity">
+
+<div class="result-box">
+
+Intensity:
+
+<span id="intensityValue">
+
+5
+
+</span>
+
+</div>
+
+</section>
+
+<!-- Wellness Check -->
+
+<section
+id="wellnessCheck"
+class="content-section">
+
+<h1>
+
+💖 Wellness Check
+
+</h1>
+
+<label>
+
+Sleep Quality
+
+</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="7"
+id="sleepQuality">
+
+<label>
+
+Stress Level
+
+</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="3"
+id="stressLevel">
+
+<label>
+
+Energy Level
+
+</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="8"
+id="energyLevel">
+
+<button
+onclick="analyzeWellness()">
+
+Analyze Wellness
+
+</button>
+
+<div
+class="result-box"
+id="wellnessResult">
+
+Your report will appear here.
+
+</div>
+
+</section>
+
+<!-- Recovery Journal -->
+
+<section
+id="journal"
+class="content-section">
+
+<h1>
+
+📝 Recovery Journal
+
+</h1>
+
+<textarea
+id="journalText"
+rows="10"
+placeholder="Write your thoughts today..."></textarea>
+
+<button
+onclick="saveJournal()">
+
+Save Journal
+
+</button>
+
+<div
+class="result-box"
+id="journalStatus">
+
+No entries saved.
+
+</div>
+
+</section>
+
+<!-- Sleep Intelligence -->
+
+<section
+id="sleepTracker"
+class="content-section">
+
+<h1>
+
+🌙 Sleep Intelligence
+
+</h1>
+
+<input
+type="range"
+min="1"
+max="12"
+value="7"
+id="sleepHours">
+
+<div
+class="result-box"
+id="sleepDisplay">
+
+7 Hours
+
+</div>
+
+<button
+onclick="analyzeSleep()">
+
+Analyze Sleep
+
+</button>
+
+<div
+class="result-box"
+id="sleepResult">
+
+Sleep report appears here.
+
+</div>
+
+</section>
+
+<!-- Hydration -->
+
+<section
+id="hydrationTracker"
+class="content-section">
+
+<h1>
+
+💧 Hydration Tracker
+
+</h1>
+
+<div class="water-counter">
+
+<span
+id="waterCount">
+
+0
+
+</span>
+
+/ 8 Glasses
+
+</div>
+
+<button
+onclick="drinkWater()">
+
+Add Glass
+
+</button>
+
+<div class="progress-container">
+
+<div
+class="progress-bar"
+id="waterProgress">
+
+0%
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PART 2 STARTS HERE IN NEXT MESSAGE --><!-- Emotional Garden -->
+
+<section
+id="garden"
+class="content-section">
+
+<h1>
+
+🌼 Emotional Garden
+
+</h1>
+
+<p>
+
+Your garden grows as your wellness improves.
+
+</p>
+
+<div id="gardenView">
+
+🌱
+
+</div>
+
+<button onclick="growGarden()">
+
+Grow Garden
+
+</button>
+
+<div class="result-box">
+
+Garden Level:
+
+<span id="gardenLevel">
+
+1
+
+</span>
+
+</div>
+
+</section>
+
+<!-- Daily Goals -->
+
+<section
+id="goals"
+class="content-section">
+
+<h1>
+
+🎯 Daily Goals
+
+</h1>
+
+<div class="goal-card">
+
+<label>
+
+<input
+type="checkbox"
+onchange="updateGoals()">
+
+Drink 8 Glasses Water
+
+</label>
+
+</div>
+
+<div class="goal-card">
+
+<label>
+
+<input
+type="checkbox"
+onchange="updateGoals()">
+
+Sleep 7+ Hours
+
+</label>
+
+</div>
+
+<div class="goal-card">
+
+<label>
+
+<input
+type="checkbox"
+onchange="updateGoals()">
+
+Log Mood
+
+</label>
+
+</div>
+
+<div class="goal-card">
+
+<label>
+
+<input
+type="checkbox"
+onchange="updateGoals()">
+
+Write Journal
+
+</label>
+
+</div>
+
+<div class="goal-card">
+
+<label>
+
+<input
+type="checkbox"
+onchange="updateGoals()">
+
+Take Self Care Break
+
+</label>
+
+</div>
+
+<div class="result-box">
+
+Completed:
+
+<span id="goalCount">
+
+0
+
+</span>
+
+/ 5
+
+</div>
+
+</section>
+
+<!-- Analytics -->
+
+<section
+id="analytics"
+class="content-section">
+
+<h1>
+
+📊 Wellness Analytics
+
+</h1>
+
+<div class="dashboard-grid">
+
+<div class="card">
+
+<h3>
+
+Mood Score
+
+</h3>
+
+<div
+class="big-number"
+id="moodScore">
+
+50%
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Hydration Score
+
+</h3>
+
+<div
+class="big-number"
+id="hydrationScore">
+
+0%
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Sleep Score
+
+</h3>
+
+<div
+class="big-number"
+id="analyticsSleep">
+
+0%
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Goal Completion
+
+</h3>
+
+<div
+class="big-number"
+id="goalAnalytics">
+
+0%
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+Overall Recovery Status
+
+</h2>
+
+<div
+id="overallRecovery"
+class="analytics-status">
+
+🌱 Starting Journey
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Achievement Center -->
+
+<section
+id="achievement"
+class="content-section">
+
+<h1>
+
+🏆 Achievement Center
+
+</h1>
+
+<div class="dashboard-grid">
+
+<div class="card">
+
+<h3>
+
+First Mood Entry
+
+</h3>
+
+<div id="badge1">
+
+🔒 Locked
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Hydration Hero
+
+</h3>
+
+<div id="badge2">
+
+🔒 Locked
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Sleep Master
+
+</h3>
+
+<div id="badge3">
+
+🔒 Locked
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Wellness Champion
+
+</h3>
+
+<div id="badge4">
+
+🔒 Locked
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Garden Guardian
+
+</h3>
+
+<div id="badge5">
+
+🔒 Locked
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>
+
+Recovery Star
+
+</h3>
+
+<div id="badge6">
+
+🔒 Locked
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Risk Assessment -->
+
+<section
+id="risk"
+class="content-section">
+
+<h1>
+
+🚨 Risk Assessment
+
+</h1>
+
+<label>
+
+Feeling overwhelmed?
+
+</label>
+
+<select id="q1">
+
+<option>No</option>
+
+<option>Yes</option>
+
+</select>
+
+<label>
+
+Having sleep difficulties?
+
+</label>
+
+<select id="q2">
+
+<option>No</option>
+
+<option>Yes</option>
+
+</select>
+
+<label>
+
+Feeling isolated?
+
+</label>
+
+<select id="q3">
+
+<option>No</option>
+
+<option>Yes</option>
+
+</select>
+
+<label>
+
+Feeling anxious frequently?
+
+</label>
+
+<select id="q4">
+
+<option>No</option>
+
+<option>Yes</option>
+
+</select>
+
+<button
+onclick="checkRisk()">
+
+Analyze Risk
+
+</button>
+
+<div
+id="riskResult"
+class="result-box">
+
+Assessment appears here.
+
+</div>
+
+</section>
+
+<!-- AI Companion -->
+
+<section
+id="companion"
+class="content-section">
+
+<h1>
+
+🐣 AI Recovery Companion
+
+</h1>
+
+<div
+id="aiMessage"
+class="result-box">
+
+Hello 🌸
+
+How are you feeling today?
+
+</div>
+
+<button
+onclick="newMotivation()">
+
+New Encouragement
+
+</button>
+
+<button
+onclick="generateAdvice()">
+
+Get Advice
+
+</button>
+
+</section>
+
+<!-- Family Support -->
+
+<section
+id="support"
+class="content-section">
+
+<h1>
+
+❤️ Family Support Wall
+
+</h1>
+
+<div
+id="supportWall"
+class="result-box">
+
+💌 Mom: You are doing amazing.
+
+</div>
+
+<button
+onclick="newSupport()">
+
+New Message
+
+</button>
+
+</section>
+
+<!-- Emotion Forecast -->
+
+<section
+id="forecast"
+class="content-section">
+
+<h1>
+
+☁ Emotion Forecast
+
+</h1>
+
+<div class="card">
+
+<h2>
+
+Tomorrow's Wellness Prediction
+
+</h2>
+
+<div
+id="forecastResult">
+
+🌸 Positive Recovery Day
+
+</div>
+
+</div>
+
+<button
+onclick="generateForecast()">
+
+Generate Forecast
+
+</button>
+
+</section>
+
+</main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
